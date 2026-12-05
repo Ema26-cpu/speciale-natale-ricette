@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Scopri la Nataliera napoletana: la pastiera a forma di stella per Natale. Ricetta completa, consistenza del ripieno di ricotta e grano e dosi regolabili." />
+  <title>Nataliera Napoletana: la ricetta a stella di Natale | Gusto in Tavola</title>
+  <style>
+    :root {
+      --giallo-gz: #f5b800;
+      --giallo-chiaro: #fff8db;
+      --arancio: #e86f10;
+      --arancio-scuro: #c45504;
+      --testo: #222222;
+      --grigio-testo: #555555;
+      --grigio-bordo: #e6e0d4;
+      --sfondo: #faf7f2;
+      --bianco: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--sfondo);
+      color: var(--testo);
+      line-height: 1.6;
+    }
+
+    .topbar {
+      background-color: var(--giallo-gz);
+      border-bottom: 3px solid var(--arancio);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: #1b1b1b;
+      letter-spacing: -0.4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand span.badge-site {
+      background: var(--arancio);
+      color: var(--bianco);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .nav-pills a {
+      color: #222;
+      text-decoration: none;
+    }
+
+    .nav-pills a:hover {
+      color: var(--arancio-scuro);
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 24px auto 60px;
+      padding: 0 18px;
+    }
+
+    .breadcrumb {
+      font-size: 0.82rem;
+      color: var(--grigio-testo);
+      margin-bottom: 12px;
+    }
+
+    .breadcrumb a {
+      color: var(--arancio-scuro);
+      text-decoration: none;
+    }
+
+    .card {
+      background: var(--bianco);
+      border: 1px solid var(--grigio-bordo);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .trend-tag {
+      display: inline-block;
+      background: #ffe8cc;
+      color: var(--arancio-scuro);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 3.8vw, 2.5rem);
+      line-height: 1.18;
+      color: #181818;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--grigio-testo);
+      margin: 0 0 16px;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 12px 0;
+      border-top: 1px solid #f0ece3;
+      border-bottom: 1px solid #f0ece3;
+      font-size: 0.9rem;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .meta-item strong {
+      color: var(--arancio-scuro);
+    }
+
+    .hero-photo-box {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--grigio-bordo);
+      background: #fff;
+    }
+
+    .hero-photo-box img {
+      display: block;
+      width: 100%;
+      max-height: 540px;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      background: #fcfaf6;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      color: var(--grigio-testo);
+      border-top: 1px solid #efeae0;
+    }
+
+    .consistency-box {
+      background: var(--giallo-chiaro);
+      border-left: 5px solid var(--arancio);
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+
+    .consistency-box h2 {
+      margin: 0 0 10px;
+      font-size: 1.3rem;
+      color: var(--arancio-scuro);
+    }
+
+    .consistency-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .consistency-card {
+      background: var(--bianco);
+      border: 1px solid #f0dfb0;
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .consistency-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: #222;
+    }
+
+    .dosi-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .dosi-header h2 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+
+    .portions-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff5dc;
+      border: 1px solid #f0cf7b;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .portions-control button {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: var(--arancio);
+      color: #fff;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .portions-control button:hover {
+      background: var(--arancio-scuro);
+    }
+
+    .ingredients-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 8px 18px;
+    }
+
+    .ingredients-list li {
+      padding: 6px 4px;
+      border-bottom: 1px dashed #ece6da;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    .ingredients-list input[type="checkbox"] {
+      margin-top: 4px;
+      accent-color: var(--arancio);
+      cursor: pointer;
+    }
+
+    .ingredients-list label.checked {
+      text-decoration: line-through;
+      color: #888;
+    }
+
+    h2.section-title {
+      margin: 0 0 14px;
+      font-size: 1.4rem;
+      color: #1b1b1b;
+    }
+
+    .steps-list {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .steps-list li {
+      margin-bottom: 14px;
+    }
+
+    .steps-list strong {
+      color: var(--arancio-scuro);
+    }
+
+    .comment {
+      border-bottom: 1px solid #eee9df;
+      padding: 14px 0;
+    }
+
+    .comment:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .comment-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .comment-author {
+      font-weight: 700;
+      color: #222;
+    }
+
+    .comment-stars {
+      color: #f59e0b;
+    }
+
+    .comment p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: #444;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--grigio-testo);
+      font-size: 0.85rem;
+      padding: 24px 16px 40px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-pills {
+        display: none;
+      }
+      .card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>GUSTO IN TAVOLA</span>
+        <span class="badge-site">Speciale Natale</span>
+      </div>
+      <nav class="nav-pills">
+        <a href="#consistenza">Consistenza Ripieno</a>
+        <a href="#ingredienti">Ingredienti</a>
+        <a href="#preparazione">Preparazione</a>
+        <a href="#commenti">Commenti (14)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="#">Home</a> &rsaquo; <a href="#">Dolci delle Feste</a> &rsaquo; <a href="#">Tradizione Campana</a> &rsaquo; Nataliera Napoletana
+    </div>
+
+    <article class="card">
+      <span class="trend-tag">Trend Natalizio in Campania</span>
+      <h1>Nataliera Napoletana: la pastiera a forma di stella che sta spopolando a Natale</h1>
+      <p class="subtitle">
+        Stessa anima profumata di ricotta, grano cotto e fiori d'arancio, ma cotta nello stampo a stella per portare in tavola la pastiera anche durante le feste natalizie.
+      </p>
+
+      <div class="meta-bar">
+        <div class="meta-item"><strong>Difficoltà:</strong> Media</div>
+        <div class="meta-item"><strong>Preparazione:</strong> 45 min + riposo</div>
+        <div class="meta-item"><strong>Cottura:</strong> 65-75 min</div>
+        <div class="meta-item"><strong>Porzioni:</strong> <span id="porzioni-label">8-10</span> fette</div>
+      </div>
+
+      <div class="hero-photo-box">
+        <img
+          src="nataliera.png"
+          alt="Nataliera napoletana a forma di stella con fetta tagliata su piattino e ripieno ben visibile"
+        />
+        <div class="photo-caption">
+          La fetta tagliata mostra la consistenza del ripieno: crema di ricotta densa e umida, chicchi di grano ben distribuiti e cubetti di arancia candita.
+        </div>
+      </div>
+
+      <p style="margin-top: 18px;">
+        In Campania la pastiera è il re indiscusso della tavola pasquale, ma da qualche Natale ha iniziato a circolare una variante scenografica che sta facendo impazzire pasticcerie e cucine di casa: la <strong>Nataliera</strong>. L'idea è semplice e geniale: utilizzare una teglia a stella (meglio se con bordi abbastanza alti e svasati) per dare un taglio festivo immediato a un dolce che profuma già di casa, agrumi e spezie.
+      </p>
+
+      <div id="consistenza" class="consistency-box">
+        <h2>La consistenza del ripieno: come deve venire (e perché non cola)</h2>
+        <p style="margin: 0;">
+          Chi non l'ha mai fatta ha sempre lo stesso dubbio: <em>"Ma la ricotta con il grano e lo zucchero non resta troppo liquida o, al contrario, secca?"</em>. Il segreto della Nataliera è ottenere una crema densa, vellutata ma sostenuta, che a fetta fredda tenga il taglio senza sbriciolarsi.
+        </p>
+        <div class="consistency-grid">
+          <div class="consistency-card">
+            <h3>1. Prima di infornare</h3>
+            <p style="margin: 0; font-size: 0.92rem;">
+              Il composto deve apparire come una <strong>crema densa e avvolgente</strong> (simile a una crema pasticcera molto ricca o a uno yogurt greco denso con grano e canditi), mai brodosa. Se la ricotta rilascia siero, va scolata bene in frigo per almeno 12 ore.
+            </p>
+          </div>
+          <div class="consistency-card">
+            <h3>2. Appena sfornata</h3>
+            <p style="margin: 0; font-size: 0.92rem;">
+              Al centro può risultare ancora leggermente tremolante: è normalissimo! Continua a rassodare mentre si raffredda e si assesta. Tagliarla calda farebbe cedere la fetta.
+            </p>
+          </div>
+          <div class="consistency-card">
+            <h3>3. Dopo il riposo (il giorno dopo)</h3>
+            <p style="margin: 0; font-size: 0.92rem;">
+              È qui che dà il meglio: il ripieno è <strong>compatto ma umido e cremoso</strong>, i chicchi di grano restano morbidi e i profumi di cannella, vaniglia e acqua di fiori d'arancio si fondono alla perfezione.
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section id="ingredienti" class="card">
+      <div class="dosi-header">
+        <h2>Ingredienti</h2>
+        <div class="portions-control">
+          <span>Dosi per:</span>
+          <button type="button" id="btn-meno" aria-label="Riduci dosi">−</button>
+          <span id="moltiplicatore-testo">1 torta (stella ~26 cm)</span>
+          <button type="button" id="btn-piu" aria-label="Aumenta dosi">+</button>
+        </div>
+      </div>
+
+      <h3 style="margin: 10px 0 8px; color: var(--arancio-scuro);">Per la pasta frolla</h3>
+      <ul class="ingredients-list">
+        <li><input type="checkbox" id="ing1"><label for="ing1"><span class="q" data-base="500">500</span> g di farina 00</label></li>
+        <li><input type="checkbox" id="ing2"><label for="ing2"><span class="q" data-base="200">200</span> g di burro freddo a cubetti (oppure <span class="q" data-base="100">100</span> g burro + <span class="q" data-base="80">80</span> g strutto)</label></li>
+        <li><input type="checkbox" id="ing3"><label for="ing3"><span class="q" data-base="200">200</span> g di zucchero semolato</label></li>
+        <li><input type="checkbox" id="ing4"><label for="ing4"><span class="q" data-base="3">3</span> uova intere medie + <span class="q" data-base="1">1</span> tuorlo</label></li>
+        <li><input type="checkbox" id="ing5"><label for="ing5">Scorza grattugiata di <span class="q" data-base="1">1</span> limone non trattato</label></li>
+        <li><input type="checkbox" id="ing6"><label for="ing6"><span class="q" data-base="1">1</span> pizzico di sale fino</label></li>
+      </ul>
+
+      <h3 style="margin: 20px 0 8px; color: var(--arancio-scuro);">Per il ripieno di ricotta e grano</h3>
+      <ul class="ingredients-list">
+        <li><input type="checkbox" id="ing7"><label for="ing7"><span class="q" data-base="650">650</span> g di ricotta di pecora (o mista) ben sgocciolata</label></li>
+        <li><input type="checkbox" id="ing8"><label for="ing8"><span class="q" data-base="450">450</span> g di grano cotto già pronto</label></li>
+        <li><input type="checkbox" id="ing9"><label for="ing9"><span class="q" data-base="450">450</span> g di zucchero semolato</label></li>
+        <li><input type="checkbox" id="ing10"><label for="ing10"><span class="q" data-base="4">4</span> uova intere + <span class="q" data-base="2">2</span> tuorli</label></li>
+        <li><input type="checkbox" id="ing11"><label for="ing11"><span class="q" data-base="150">150</span> ml di latte intero</label></li>
+        <li><input type="checkbox" id="ing12"><label for="ing12"><span class="q" data-base="30">30</span> g di burro morbido</label></li>
+        <li><input type="checkbox" id="ing13"><label for="ing13"><span class="q" data-base="150">150</span> g di arancia candita a cubetti piccoli</label></li>
+        <li><input type="checkbox" id="ing14"><label for="ing14"><span class="q" data-base="2">2</span> cucchiai di acqua di fiori d'arancio (dosare con cura)</label></li>
+        <li><input type="checkbox" id="ing15"><label for="ing15"><span class="q" data-base="1">1</span> cucchiaino raso di cannella in polvere + <span class="q" data-base="1">1</span> bustina di vanillina o semi di vaniglia</label></li>
+      </ul>
+    </section>
+
+    <section id="preparazione" class="card">
+      <h2 class="section-title">Come si prepara passo passo</h2>
+      <ol class="steps-list">
+        <li>
+          <strong>Prepara la frolla e falla riposare:</strong> impasta velocemente farina, zucchero, sale, scorza di limone, burro freddo e uova fino a ottenere un panetto liscio. Avvolgilo nella pellicola e mettilo in frigorifero per almeno 1-2 ore.
+        </li>
+        <li>
+          <strong>Prepara il grano:</strong> in un pentolino metti il grano cotto, il latte, il burro e la scorza d'arancia. Cuoci a fiamma dolce mescolando per circa 15 minuti finché non assorbe quasi tutto il liquido e diventa cremoso. Lascia raffreddare completamente.
+        </li>
+        <li>
+          <strong>Lavora la ricotta:</strong> passa la ricotta ben scolata al setaccio (o lavorala a crema con una frusta) insieme allo zucchero, poi incorpora i tuorli, le uova intere una alla volta, la cannella, la vaniglia, l'acqua di fiori d'arancio, il grano raffreddato e i canditi.
+        </li>
+        <li>
+          <strong>Fodera lo stampo a stella:</strong> imburra e infarina (o rivesti con carta forno sagomata) lo stampo a stella. Stendi circa due terzi della frolla a uno spessore di 4-5 mm e adagiala nello stampo facendo aderire bene anche le punte della stella e i bordi.
+        </li>
+        <li>
+          <strong>Riempi e crea la griglia:</strong> versa il ripieno livellandolo delicatamente. Con la frolla avanzata ricava delle strisce larghe circa 1,5-2 cm e disponile a griglia sopra la torta, sigillando i bordi.
+        </li>
+        <li>
+          <strong>Cottura e riposo:</strong> cuoci in forno statico preriscaldato a <strong>175-180°C per circa 65-75 minuti</strong> (se la superficie scurisce troppo presto, copri gli ultimi 15 minuti con un foglio di alluminio). Lascia raffreddare completamente nel forno spento con sportello a fessura, poi falla riposare almeno 12-24 ore prima di servirla con una spolverata di zucchero a velo.
+        </li>
+      </ol>
+    </section>
+
+    <section id="commenti" class="card">
+      <h2 class="section-title">Commenti di chi l'ha provata</h2>
+
+      <div class="comment">
+        <div class="comment-top">
+          <span class="comment-author">Carmela R. — Napoli (Vomero)</span>
+          <span class="comment-stars">★★★★★</span>
+        </div>
+        <p>
+          Fatta l'anno scorso per la cena della Vigilia: all'inizio in famiglia erano scettici perché la pastiera per noi è sacra a Pasqua, ma quando l'hanno vista a stella e hanno assaggiato la fetta è sparita in dieci minuti. Il ripieno venuto benissimo, cremoso ma compatto.
+        </p>
+      </div>
+
+      <div class="comment">
+        <div class="comment-top">
+          <span class="comment-author">Gennaro M. — Salerno</span>
+          <span class="comment-stars">★★★★★</span>
+        </div>
+        <p>
+          Consiglio d'oro: scolate bene la ricotta la sera prima. Seguendo i tempi di riposo del ripieno non fa nemmeno una goccia d'acqua sul piatto e il grano resta morbidissimo.
+        </p>
+      </div>
+
+      <div class="comment">
+        <div class="comment-top">
+          <span class="comment-author">AnnaMaria T. — Caserta</span>
+          <span class="comment-stars">★★★★☆</span>
+        </div>
+        <p>
+          Bellissima da vedere sulla tavola di Natale, fa subito festa. Io ho aggiunto solo un pizzico in più di scorza d'arancia fresca perché il profumo natalizio degli agrumi ci sta a meraviglia.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Gusto in Tavola &bull; Ricette delle Feste &bull; Tutti i diritti riservati
+  </footer>
+
+  <script>
+    let fattore = 1;
+    const btnMeno = document.getElementById("btn-meno");
+    const btnPiu = document.getElementById("btn-piu");
+    const labelMoltiplicatore = document.getElementById("moltiplicatore-testo");
+    const labelPorzioni = document.getElementById("porzioni-label");
+
+    function aggiornaDosi() {
+      const quantita = document.querySelectorAll(".q");
+      quantita.forEach((el) => {
+        const base = parseFloat(el.getAttribute("data-base"));
+        const calcolato = base * fattore;
+        el.textContent = Number.isInteger(calcolato)
+          ? calcolato
+          : calcolato.toFixed(1).replace(".", ",");
+      });
+
+      if (fattore === 1) {
+        labelMoltiplicatore.textContent = "1 torta (stella ~26 cm)";
+        labelPorzioni.textContent = "8-10";
+      } else if (fattore === 0.5) {
+        labelMoltiplicatore.textContent = "Mezza dose (stellina)";
+        labelPorzioni.textContent = "4-5";
+      } else {
+        labelMoltiplicatore.textContent = `${fattore}x torte`;
+        labelPorzioni.textContent = `${8 * fattore}-${10 * fattore}`;
+      }
+    }
+
+    btnMeno.addEventListener("click", () => {
+      if (fattore > 0.5) {
+        fattore = fattore === 1 ? 0.5 : fattore - 0.5;
+        aggiornaDosi();
+      }
+    });
+
+    btnPiu.addEventListener("click", () => {
+      if (fattore < 3) {
+        fattore += 0.5;
+        aggiornaDosi();
+      }
+    });
+
+    document.querySelectorAll('.ingredients-list input[type="checkbox"]').forEach((box) => {
+      box.addEventListener("change", () => {
+        const label = box.nextElementSibling;
+        if (label) {
+          label.classList.toggle("checked", box.checked);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
